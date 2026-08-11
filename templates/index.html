@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>Supermarket Inventory Management Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+```
+
+</head>
+
+<body>
+
+```
+<div class="container">
+
+    <div class="header">
+        <h1>🛒 Supermarket Inventory Management</h1>
+        <p>AI-Powered Inventory Reorder Prediction Dashboard</p>
+    </div>
+
+    <div class="dashboard-card">
+
+        <h2>Inventory Prediction</h2>
+
+        <p class="description">
+            Enter the product inventory details to predict whether
+            the product needs to be reordered.
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Unit Price</label>
+                    <input
+                        type="number"
+                        name="UnitPrice"
+                        step="0.01"
+                        min="0"
+                        placeholder="Enter unit price"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Stock Quantity</label>
+                    <input
+                        type="number"
+                        name="StockQuantity"
+                        step="1"
+                        min="0"
+                        placeholder="Enter stock quantity"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Stock Value</label>
+                    <input
+                        type="number"
+                        name="StockValue"
+                        step="0.01"
+                        min="0"
+                        placeholder="Enter stock value"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Reorder Level</label>
+                    <input
+                        type="number"
+                        name="ReorderLevel"
+                        step="1"
+                        min="0"
+                        placeholder="Enter reorder level"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Reorder Quantity</label>
+                    <input
+                        type="number"
+                        name="ReorderQuantity"
+                        step="1"
+                        min="0"
+                        placeholder="Enter reorder quantity"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Units Sold</label>
+                    <input
+                        type="number"
+                        name="UnitsSold"
+                        step="1"
+                        min="0"
+                        placeholder="Enter units sold"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Sales Value</label>
+                    <input
+                        type="number"
+                        name="SalesValue"
+                        step="0.01"
+                        min="0"
+                        placeholder="Enter sales value"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Delivery Time (Days)</label>
+                    <input
+                        type="number"
+                        name="DeliveryTimeDays"
+                        step="1"
+                        min="0"
+                        placeholder="Enter delivery time"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit">
+                🔍 Check Inventory
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="info-section">
+
+        <div class="info-card">
+            <h3>📦 Stock Monitoring</h3>
+            <p>
+                Analyze current stock levels and reorder requirements.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>🤖 AI Prediction</h3>
+            <p>
+                Machine Learning predicts whether inventory needs
+                immediate restocking.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>📊 Smart Recommendation</h3>
+            <p>
+                Get an easy-to-understand inventory recommendation
+                based on the prediction.
+            </p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>AI-Powered Supermarket Inventory Management System</p>
+    </footer>
+
+</div>
+```
+
+</body>
+</html>

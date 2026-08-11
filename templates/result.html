@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>Inventory Prediction Result</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+```
+
+</head>
+
+<body>
+
+```
+<div class="container">
+
+    <div class="header">
+        <h1>🛒 Inventory Prediction Result</h1>
+        <p>AI-Powered Supermarket Inventory Analysis</p>
+    </div>
+
+    <div class="result-card">
+
+        <h2>Inventory Status</h2>
+
+        {% if prediction == 1 %}
+
+            <div class="status reorder">
+                🔴 REORDER REQUIRED
+            </div>
+
+        {% else %}
+
+            <div class="status safe">
+                🟢 NO REORDER REQUIRED
+            </div>
+
+        {% endif %}
+
+        <div class="recommendation">
+            <h3>🤖 AI Recommendation</h3>
+            <p>{{ recommendation }}</p>
+        </div>
+
+    </div>
+
+
+    <div class="details-card">
+
+        <h2>📊 Inventory Details</h2>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span>Unit Price</span>
+                <strong>{{ data["UnitPrice"] }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Stock Quantity</span>
+                <strong>{{ data["StockQuantity"] }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Stock Value</span>
+                <strong>{{ data["StockValue"] }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Reorder Level</span>
+                <strong>{{ data["ReorderLevel"] }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Reorder Quantity</span>
+                <strong>{{ data["ReorderQuantity"] }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Units Sold</span>
+                <strong>{{ data["UnitsSold"] }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Sales Value</span>
+                <strong>{{ data["SalesValue"] }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Delivery Time</span>
+                <strong>{{ data["DeliveryTimeDays"] }} Days</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="action-section">
+
+        <a href="/" class="back-button">
+            ← Check Another Product
+        </a>
+
+    </div>
+
+
+    <footer>
+        <p>AI-Powered Supermarket Inventory Management System</p>
+    </footer>
+
+</div>
+```
+
+</body>
+</html>
